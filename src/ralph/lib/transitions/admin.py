@@ -3,7 +3,8 @@
 from django.contrib.admin import TabularInline
 from django.contrib.contenttypes.models import ContentType
 from django.http import HttpResponseRedirect
-from django.urls import reverse, re_path
+from django.urls import path
+from django.urls import reverse
 from functools import partial
 from django.utils.http import urlencode
 
@@ -93,14 +94,14 @@ class TransitionAdminMixin(object):
     def get_urls(self):
         urls = super().get_urls()
         transitions_urls = [
-            re_path(
-                r"^(?P<object_pk>.+)/transition/(?P<transition_pk>\d+)$",
+            path(
+                "<path:object_pk>/transition/<int:transition_pk>",
                 self.admin_site.admin_view(self.transition_view.as_view()),
                 {"model": self.model},
                 name=self.get_transition_url_name(False),
             ),
-            re_path(
-                r"^transition/(?P<transition_pk>\d+)$",
+            path(
+                "transition/<int:transition_pk>",
                 self.admin_site.admin_view(self.bulk_transition_view.as_view()),
                 {"model": self.model},
                 name=self.get_transition_bulk_url_name(False),
@@ -123,7 +124,7 @@ class TransitionAdminMixin(object):
         def transition_action_redirect(cls, request, queryset, transition):
             base_url = reverse(self.get_transition_bulk_url_name(), args=(transition.pk,))
             ids = queryset.values_list("id", flat=True)
-            back_url = request.META.get("HTTP_REFERER")
+            back_url = request.headers.get("referer")
             select_url = urlencode([("select", id_) for id_ in ids] + [("back_url", back_url)])
             return HttpResponseRedirect(base_url + "?" + select_url)
 

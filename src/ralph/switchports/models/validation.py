@@ -35,7 +35,7 @@ class BackendValidationResult(TimeStampMixin, models.Model):
     )
     status = models.CharField(
         max_length=20,
-        choices=ValidationStatus.choices,
+        choices=ValidationStatus,
     )
     remote_asset = models.ForeignKey(
         DataCenterAsset,
@@ -104,7 +104,7 @@ class SwitchportRefreshJob(AdminAbsoluteUrlMixin, TimeStampMixin, models.Model):
     )
     status = models.CharField(
         max_length=20,
-        choices=RefreshJobStatus.choices,
+        choices=RefreshJobStatus,
         default=RefreshJobStatus.PENDING,
         db_index=True,
     )

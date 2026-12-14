@@ -325,4 +325,4 @@ class KillTransitionJobView(View, metaclass=PermissionViewMetaClass):
         job = get_object_or_404(TransitionJob, pk=job_id)
         job.kill()
         messages.success(request, "Job {} killed successfully".format(job.id))
-        return HttpResponseRedirect(request.META.get("HTTP_REFERER"))
+        return HttpResponseRedirect(request.headers.get("referer"))

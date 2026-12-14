@@ -139,13 +139,15 @@ class IntellectualPropertyAdminBase(AttachmentsMixin, RalphAdmin):
         (_("Ownership info"), {"fields": ("business_owner", "technical_owner")}),
     )
 
+    @admin.display(
+        description=_("Database link")
+    )
     def get_database_link(self, obj):
         if obj.database_link:
             return mark_safe('<a target="_blank" href="{}">link</a>'.format(obj.database_link))
         else:
             return "-"
 
-    get_database_link.short_description = _("Database link")
 
     def representation(self, obj):
         if obj.image:
@@ -153,12 +155,14 @@ class IntellectualPropertyAdminBase(AttachmentsMixin, RalphAdmin):
         else:
             return "-"
 
+    @admin.display(
+        description=_("Image")
+    )
     def image_tag(self, obj):
         if not obj.image:
             return ""
         return mark_safe('<img src="{}" width="150" />'.format(obj.image.url))
 
-    image_tag.short_description = _("Image")
 
 
 @register(TradeMark)

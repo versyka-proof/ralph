@@ -1,10 +1,10 @@
-from django.urls import re_path
+from django.urls import path
 
 from ralph.virtual.cloudsync import cloud_sync_router
 
 urlpatterns = [
-    re_path(
-        r"^cloudsync/(?P<cloud_provider_id>\d+)/$",
+    path(
+        "cloudsync/<int:cloud_provider_id>/",
         cloud_sync_router,
         name="cloud-sync-router",
     ),

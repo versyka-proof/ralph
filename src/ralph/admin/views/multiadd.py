@@ -5,7 +5,8 @@ from django.db import IntegrityError, models, transaction
 from django.forms import ValidationError
 from django.http import HttpResponseForbidden, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
-from django.urls import reverse, re_path
+from django.urls import path
+from django.urls import reverse
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 
@@ -191,8 +192,8 @@ class MulitiAddAdminMixin(object):
     def get_urls(self):
         urls = super().get_urls()
         _urls = [
-            re_path(
-                r"^(?P<object_pk>.+)/multiadd/$",
+            path(
+                "<path:object_pk>/multiadd/",
                 self.admin_site.admin_view(self.view.as_view()),
                 {"model": self.model},
                 name=self.get_url_name(False),

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from django.contrib.admin.utils import unquote
 from django.contrib.contenttypes.models import ContentType
-from django.urls import re_path
+from django.urls import path
 
 from ralph.admin.decorators import register
 from ralph.admin.mixins import RalphAdmin, RalphGenericTabularInline
@@ -43,8 +43,8 @@ class CustomFieldAdmin(RalphAdmin):
         """
         urls = super().get_urls()
         my_urls = [
-            re_path(
-                r"^(?P<custom_field_id>.+)/formfield/$",
+            path(
+                "<path:custom_field_id>/formfield/",
                 CustomFieldFormfieldView.as_view(),
                 name="customfield_formfield",
             ),

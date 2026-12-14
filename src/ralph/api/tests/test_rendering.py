@@ -123,7 +123,7 @@ class RalphAPIRenderingTests(APIPermissionsTestMixin, APITestCase):
     def test_rendering(self):
         url = reverse("test-ralph-api:api-root")
         self.client.force_authenticate(self.user1)
-        response = self.client.get(url, HTTP_ACCEPT="text/html")
+        response = self.client.get(url, headers={"accept": "text/html"})
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
     @data(*ALL_API_ENDPOINTS.keys())
@@ -139,7 +139,7 @@ class RalphAPIRenderingTests(APIPermissionsTestMixin, APITestCase):
         )
         self.client.force_authenticate(self.user)
         with CaptureQueriesContext(connections["default"]) as cqc:
-            response = self.client.get(endpoint, HTTP_ACCEPT="text/html")
+            response = self.client.get(endpoint, headers={"accept": "text/html"})
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertLessEqual(len(cqc.captured_queries), max_queries)
 
@@ -153,7 +153,7 @@ class RalphAPIRenderingTests(APIPermissionsTestMixin, APITestCase):
         self.client.force_authenticate(self.user)
         while True:
             with CaptureQueriesContext(connections["default"]) as cqc:
-                response = self.client.get(endpoint, HTTP_ACCEPT="application/json")
+                response = self.client.get(endpoint, headers={"accept": "application/json"})
             self.assertEqual(response.status_code, status.HTTP_200_OK)
             self.assertGreater(len(response.json()["results"]), 0)
             self.assertLessEqual(
