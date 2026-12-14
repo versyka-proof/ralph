@@ -3,7 +3,7 @@ import operator
 import re
 from functools import reduce
 
-from django.urls import re_path
+from django.urls import path
 
 from ralph.lib.dj_choices import Choices
 from django.apps import apps
@@ -152,8 +152,8 @@ class AjaxAutocompleteMixin(object):
 
         params = outer_model._meta.app_label, outer_model._meta.model_name
         my_urls = [
-            re_path(
-                r"^autocomplete/details/$",
+            path(
+                "autocomplete/details/",
                 Detail.as_view(),
                 name="{}_{}_autocomplete_details".format(*params),
             ),

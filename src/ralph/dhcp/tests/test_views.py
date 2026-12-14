@@ -34,7 +34,7 @@ class DHCPConfigTest(TestCase):
         network = NetworkFactory(address="192.168.1.0/24")
         url = "{}?env={}".format(reverse("dhcp_config_entries"), network.network_environment)
         response = self.client.get(
-            url, HTTP_IF_MODIFIED_SINCE=http_date(network.modified.timestamp())
+            url, headers={"if-modified-since": http_date(network.modified.timestamp())}
         )
         self.assertEqual(response.status_code, 304)
 

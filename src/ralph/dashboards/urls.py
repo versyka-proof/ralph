@@ -1,10 +1,10 @@
-from django.urls import re_path
+from django.urls import path
 
 from ralph.dashboards.views import DashboardView
 
 urlpatterns = [
-    re_path(
-        r"^dashboard_view/(?P<dashboard_id>\d+)/$",
+    path(
+        "dashboard_view/<int:dashboard_id>/",
         DashboardView.as_view(),
         name="dashboard_view",
     ),

@@ -40,7 +40,7 @@ class LastModifiedMixin(object):
         return last_modified and int(last_modified.timestamp())
 
     def is_modified(self, request):
-        http_modified_since = request.META.get("HTTP_IF_MODIFIED_SINCE")
+        http_modified_since = request.headers.get("if-modified-since")
         if http_modified_since is None or self.last_timestamp is None:
             return True
         return self.last_timestamp > parse_http_date_safe(http_modified_since)

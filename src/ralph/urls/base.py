@@ -1,5 +1,5 @@
 from django.conf import settings
-from django.conf.urls import include
+from django.urls import include
 from django.urls import path, re_path
 from django_prometheus import exports
 from rest_framework.authtoken import views
@@ -18,7 +18,7 @@ SiteTree.current_app_is_admin = lambda self: False
 # notice that each module should have `urlpatters` variable defined
 # (as empty list if there is any custom url)
 api_urls = [
-    re_path(r"^", include(u))
+    path("", include(u))
     for u in [
         "ralph.access_cards.api",
         "ralph.accounts.api",
@@ -45,23 +45,23 @@ api_urls = [
 # because we're using single router instance and urls are cached inside this
 # object, router.urls may be called after all urls are processed (and all
 # api views are registered in router)
-api_urls += [re_path(r"^", include(router.urls))]
+api_urls += [path("", include(router.urls))]
 
 urlpatterns = [
-    re_path(r"^api/", include(api_urls)),
+    path("api/", include(api_urls)),
     re_path(r"^", admin.urls),
     re_path(r"^api-token-auth/", views.obtain_auth_token),
-    re_path(r"^", include("ralph.dc_view.urls.ui")),
-    re_path(r"^", include("ralph.attachments.urls")),
-    re_path(r"^", include("ralph.dashboards.urls")),
-    re_path(r"^", include("ralph.accounts.urls")),
-    re_path(r"^", include("ralph.reports.urls")),
-    re_path(r"^", include("ralph.admin.autocomplete_urls")),
-    re_path(r"^dhcp/", include("ralph.dhcp.urls")),
-    re_path(r"^deployment/", include("ralph.deployment.urls")),
-    re_path(r"^virtual/", include("ralph.virtual.urls")),
-    re_path(r"^", include("ralph.lib.transitions.urls")),
-    re_path(r"^i18n/", include("django.conf.urls.i18n")),
+    path("", include("ralph.dc_view.urls.ui")),
+    path("", include("ralph.attachments.urls")),
+    path("", include("ralph.dashboards.urls")),
+    path("", include("ralph.accounts.urls")),
+    path("", include("ralph.reports.urls")),
+    path("", include("ralph.admin.autocomplete_urls")),
+    path("dhcp/", include("ralph.dhcp.urls")),
+    path("deployment/", include("ralph.deployment.urls")),
+    path("virtual/", include("ralph.virtual.urls")),
+    path("", include("ralph.lib.transitions.urls")),
+    path("i18n/", include("django.conf.urls.i18n")),
     re_path(
         r"^status/ping?$",
         status_ping,
@@ -75,7 +75,7 @@ urlpatterns = [
 ]
 
 if getattr(settings, "ENABLE_HERMES_INTEGRATION", False):
-    urlpatterns += (re_path(r"^hermes/", include("pyhermes.apps.django.urls")),)
+    urlpatterns += (path("hermes/", include("pyhermes.apps.django.urls")),)
 
 if getattr(settings, "PROMETHEUS_METRICS_ENABLED", False):
     urlpatterns += [

@@ -1,4 +1,5 @@
 from django.contrib.auth.decorators import login_required
+from django.urls import path
 from django.urls import re_path
 
 from ralph.accounts.views import (
@@ -24,8 +25,8 @@ urlpatterns = [
         login_required(InventoryTagConfirmationView.as_view()),
         name="inventory_tag_confirmation",
     ),
-    re_path(
-        r"^my_equipment/inventory_tag/$",
+    path(
+        "my_equipment/inventory_tag/",
         login_required(InventoryTagView.as_view()),
         name="inventory_tag",
     ),

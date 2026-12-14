@@ -187,7 +187,7 @@ class RequestMetricsMiddleware(MiddlewareMixin):
             "url_name": url_name,
             "view_name": view_name,
             "method": request.method,
-            "http_user_agent": request.META.get("HTTP_USER_AGENT"),
+            "http_user_agent": request.headers.get("user-agent"),
             "username": request.user.username,
         }
 

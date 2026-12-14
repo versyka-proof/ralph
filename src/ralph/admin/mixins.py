@@ -303,7 +303,7 @@ class RalphAdminMixin(DashboardChangelistMixin, RalphAutocompleteMixin):
         if extra_context["bulk_edit"]:
             bulk_back_url = request.session.get("bulk_back_url")
             if not bulk_back_url:
-                bulk_back_url = request.META.get("HTTP_REFERER")
+                bulk_back_url = request.headers.get("referer")
                 request.session["bulk_back_url"] = bulk_back_url
             extra_context["bulk_back_url"] = bulk_back_url
             extra_context["has_filters"] = False
@@ -617,6 +617,9 @@ class BulkEditChangeListMixin(object):
             return list_display
         return super().get_list_display(request)
 
+    @admin.action(
+        description="Bulk edit"
+    )
     def bulk_edit_action(self, request, queryset):
         """
         Custom bulk edit action.
@@ -632,4 +635,3 @@ class BulkEditChangeListMixin(object):
             )
         )
 
-    bulk_edit_action.short_description = "Bulk edit"
